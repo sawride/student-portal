@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Профиль — Личный кабинет студента</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="app-header__logo">Личный кабинет студента</div>
+    <nav class="app-nav">
+      <a href="login.html">Вход</a>
+      <a href="profile.html">Профиль</a>
+    </nav>
+  </header>
+
+  <main class="app-main">
+    <nav class="tabs" aria-label="Разделы личного кабинета">
+      <button class="tab-button is-active" data-target="#tab-profile">Профиль</button>
+      <button class="tab-button" data-target="#tab-grades">Оценки</button>
+      <button class="tab-button" data-target="#tab-contacts">Контакты</button>
+    </nav>
+
+    <section id="tab-profile" class="tab-panel">
+      <section class="profile-card">
+        <div class="profile-card__avatar" aria-label="Аватар студента">ГД</div>
+
+        <div class="profile-card__fields">
+          <h1>Личный кабинет</h1>
+
+          <div class="profile-field">
+            <span class="profile-field__label">ФИО</span>
+            <span class="profile-field__value">Гаврин Данил Дмитриевич</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Группа</span>
+            <span class="profile-field__value">ИСТ-252т</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Курс</span>
+            <span class="profile-field__value">2</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Email</span>
+            <span class="profile-field__value">gavrin@example.edu</span>
+          </div>
+          <div class="profile-field">
+            <span class="profile-field__label">Телефон</span>
+            <span class="profile-field__value">+7 900 000-00-00</span>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="tab-grades" class="tab-panel is-hidden">
+      <h2>Оценки</h2>
+      <ul id="grades-list"></ul>
+      <p id="grades-summary" class="grades-summary"></p>
+    </section>
+
+    <section id="tab-contacts" class="tab-panel is-hidden">
+      <h2>Контакты</h2>
+      <div class="profile-field">
+        <span class="profile-field__label">Email</span>
+        <span class="profile-field__value">gavrin@example.edu</span>
+      </div>
+      <div class="profile-field">
+        <span class="profile-field__label">Телефон</span>
+        <span class="profile-field__value">+7 900 000-00-00</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <p>&copy; 2026 Гаврин Д. Д., ИСТ-252т</p>
+  </footer>
+
+  <script src="js/app.js" defer></script>
+</body>
+</html>
