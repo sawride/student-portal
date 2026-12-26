@@ -300,3 +300,303 @@ select {
     font-size: 26px;
   }
 }
+.shortcuts,
+.week {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0;
+}
+.shortcuts a {
+  padding: 24px;
+  background: #dcebe3;
+  border-radius: 16px;
+  font-weight: 650;
+  font-size: 20px;
+}
+.shortcuts a:nth-child(2) {
+  background: #f6e5c4;
+}
+.shortcuts a:last-child {
+  background: #e2e5f6;
+}
+.shortcuts span {
+  display: block;
+  font-size: 15px;
+  font-weight: 400;
+  margin-top: 8px;
+}
+.study h1 {
+  margin: 8px 0 24px;
+  font-size: clamp(32px, 5vw, 46px);
+}
+.study h2 {
+  margin: 0 0 14px;
+}
+.study h3 {
+  margin: 5px 0;
+}
+.bar,
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.bar {
+  justify-content: space-between;
+}
+.study button {
+  background: #e5eee9;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  color: #104b40;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+.study button:hover {
+  box-shadow: inset 0 0 0 2px #75a997;
+}
+.study button:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.study button[aria-pressed="true"],
+.study .primary {
+  background: #104b40;
+  color: white;
+}
+.week {
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.week button {
+  position: relative;
+  background: white;
+  padding: 10px 0 14px;
+}
+.week strong {
+  display: block;
+}
+.week i {
+  position: absolute;
+  background: #ed9944;
+  border-radius: 100%;
+  width: 7px;
+  height: 7px;
+  bottom: 6px;
+  left: calc(50% - 3px);
+}
+.lesson {
+  display: block;
+  border-top: 1px solid #dae4df;
+  padding: 18px 0;
+}
+.study input,
+.study textarea {
+  width: 100%;
+  min-width: 0;
+  color: inherit;
+  font: inherit;
+  border: 1px solid #b6c8c0;
+  padding: 12px;
+  border-radius: 8px;
+  resize: vertical;
+}
+.study select,
+.study label {
+  min-width: 0;
+  max-width: 100%;
+  margin-bottom: 0;
+}
+.study .entry {
+  width: 100%;
+  text-align: left;
+  margin-top: 14px;
+  overflow-wrap: anywhere;
+}
+.study .clock {
+  background: #104b40;
+  color: white;
+  text-align: center;
+  padding: 32px 12px;
+}
+.clock .buttons {
+  justify-content: center;
+}
+.clock button[aria-pressed="true"] {
+  background: #f1d39b;
+  color: #183d35;
+}
+.dial {
+  width: min(270px, 90%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: conic-gradient(#f1d39b var(--arc), #39776a 0);
+  margin: 32px auto;
+  display: grid;
+  place-items: center;
+}
+.dial output {
+  width: 94%;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #104b40;
+  border-radius: 50%;
+  font: 600 clamp(38px, 6vw, 64px) system-ui;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 750px) {
+  .shortcuts,
+  .study .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  header nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    font-size: 14px;
+  }
+  .study .buttons button {
+    padding: 8px 10px;
+  }
+}
+.dashboard .grid {
+  grid-template-columns: 1.45fr 1fr;
+  align-items: stretch;
+}
+.spotlight,
+.summary {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 32px;
+}
+.spotlight {
+  background: #104b40;
+  color: white;
+}
+.spotlight small {
+  color: #f1d39b;
+  opacity: 1;
+}
+.study .spotlight h2 {
+  font-size: clamp(26px, 3vw, 38px);
+  line-height: 1.2;
+}
+.spotlight a:hover {
+  color: white;
+}
+.spotlight .start,
+.spotlight .start:hover {
+  background: #e1efe8;
+  color: #104b40;
+  padding: 12px 18px;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+.summary progress {
+  height: 14px;
+}
+.summary a:last-child h2 {
+  font-size: 32px;
+  color: #104b40;
+}
+.study .bars {
+  display: flex;
+  gap: 8px;
+  align-items: end;
+  margin-top: 44px;
+}
+.study .bars button {
+  flex: 1;
+  background: transparent;
+  color: #104b40;
+  padding: 4px 0;
+  font-size: 14px;
+  font-weight: 600;
+  min-width: 0;
+}
+.bars span {
+  display: block;
+  background: #e1efe8;
+  border-radius: 8px;
+  margin: 10px auto;
+  width: 85%;
+}
+.bars [aria-pressed="true"] span {
+  background: #104b40;
+}
+.query {
+  display: block;
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  font: inherit;
+  color: inherit;
+  background: #f7faf8;
+  border: 1px solid #b6c8c0;
+  border-radius: 8px;
+  resize: vertical;
+}
+.filters {
+  display: flex;
+  gap: 8px;
+}
+.filters select {
+  min-width: 0;
+}
+.timer-link {
+  display: block;
+  margin: 10px;
+  color: #104b40;
+  text-align: right;
+}
+.grid > * {
+  min-width: 0;
+}
+@media (max-width: 750px) {
+  .study .grid,
+  .dashboard .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .study .buttons {
+    gap: 5px;
+  }
+  .study .buttons button {
+    font-size: 14px;
+  }
+  .filters {
+    flex-wrap: wrap;
+    gap: 0;
+  }
+  header nav {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    font-size: clamp(12px, 3.8vw, 15px);
+  }
+}
+.study form.edit-day {
+  padding: 18px;
+  background: #f4f7f5;
+}
+.study .lesson .buttons {
+  justify-content: space-between;
+}
+.study .lesson h3 {
+  margin: 8px 0;
+}
+.dashboard h1 {
+  overflow-wrap: anywhere;
+}
+main > aside {
+  background: #ffebe5;
+  padding: 20px;
+  border-radius: 12px;
+}
+.study form label input {
+  margin-top: 5px;
+}
+.study form input[type="time"] {
+  max-width: 100%;
+}

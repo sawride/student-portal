@@ -1,3 +1,6 @@
+import Focus from "./pages/Focus";
+import Notes from "./pages/Notes";
+import Schedule from "./pages/Schedule";
 import { Routes, Route, Navigate, Outlet, Link } from "react-router-dom";
 import { Theme, presetGpnDefault } from "@consta/uikit/Theme";
 import { useAuthStore } from "./store/portal";
@@ -26,6 +29,9 @@ export default function App() {
       <Routes>
         <Route path="/login" element={<LoginPage />} />
         <Route element={<Private />}>
+          <Route path="schedule" element={<Schedule />} />
+          <Route path="notes" element={<Notes />} />
+          <Route path="focus" element={<Focus />} />
           <Route index element={<HomePage />} />
           <Route path="grades" element={<GradesList grades={grades} />} />
           <Route path="tasks" element={<Tasks />} />
@@ -35,9 +41,16 @@ export default function App() {
           path="*"
           element={
             <main>
-              <small>404</small>
-              <h1>Страница не найдена</h1>
-              <Link to="/">На главную →</Link>
+              <section className="hero">
+                <small>ОШИБКА 404</small>
+                <h1>Страница не найдена</h1>
+                <p>Проверьте адрес или выберите раздел портала.</p>
+              </section>
+              <div className="shortcuts">
+                <Link to="/">На главную →</Link>
+                <Link to="/tasks">Мои задачи →</Link>
+                <Link to="/schedule">Расписание →</Link>
+              </div>
             </main>
           }
         />
