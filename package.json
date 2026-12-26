@@ -1,0 +1,9 @@
+{
+ "name":"campus-labs","private":true,
+ "scripts":{
+ "setup":"npm ci --prefix mock-server && npm ci --prefix react-app && playwright install chromium",
+ "test":"npm run build --prefix react-app && playwright test",
+ "verify":"npm run setup && npm test"
+ },
+ "devDependencies":{"@playwright/test":"^1.52.0"}
+}
