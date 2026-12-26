@@ -1,49 +1,81 @@
-import { useEffect } from "react";
-import { useTasksStore } from "../store/portal";
 import { Link } from "react-router-dom";
 import { useAuthStore } from "../store/portal";
-import { grades } from "../data";
+import { useStudyTasks, byDate, dateLabel, average } from "../study";
+import { useSaved } from "../study";
+import { grades as seed } from "../data";
 import ProfileCard from "../components/ProfileCard";
+
 export default function HomePage() {
+  const [grades] = useSaved("marks", seed);
   const user = useAuthStore((s) => s.user);
-  const tasks = useTasksStore((s) => s.tasks);
-  const ready = useTasksStore((s) => s.ready);
-  const error = useTasksStore((s) => s.error);
-  const load = useTasksStore((s) => s.load);
-  useEffect(() => {
-    load();
-  }, [load]);
+  const { tasks, ready, error } = useStudyTasks();
+  const done = tasks.filter((t) => t.status === "done").length;
+  const next = tasks.filter((t) => t.status !== "done").sort(byDate)[0];
   return (
-    <>
+    <div className="study dashboard">
       <ProfileCard name={user.name} group="ИСТ-252т" />
       <div className="grid">
-        <Link to="/grades">
-          <section>
-            <small>УСПЕВАЕМОСТЬ ↗</small>
-            <h2>
-              {(grades.reduce((n, g) => n + g.grade, 0) / grades.length)
-                .toFixed(2)
-                .replace(".", ",")}{" "}
-              из 5
-            </h2>
-            Оценки за четыре семестра
-          </section>
+        <section className="spotlight">
+          {error ? (
+            <>
+              <h2>Не удалось обновить задачи</h2>
+              <Link to="/tasks">Повторить загрузку →</Link>
+            </>
+          ) : !ready ? (
+            "Загрузка…"
+          ) : next ? (
+            <>
+              <small>
+                {next.dueDate ? "БЛИЖАЙШИЙ СРОК" : "СЛЕДУЮЩАЯ ЗАДАЧА"}　/　
+                {dateLabel(next)}
+              </small>
+              <h2>{next.title}</h2>
+              <div className="buttons">
+                <Link className="start" to={"/focus?task=" + next.id}>
+                  Начать фокус →
+                </Link>
+                <Link to={"/tasks/" + next.id}>Открыть задачу ↗</Link>
+              </div>
+            </>
+          ) : (
+            <>
+              <h2>
+                {tasks.length
+                  ? "Все задачи выполнены"
+                  : "Запланируйте первую задачу"}
+              </h2>
+              <Link to="/tasks">Добавить задачу →</Link>
+            </>
+          )}
+        </section>
+        <section className="summary">
+          <Link to="/tasks">
+            <h2>Мои задачи ↗</h2>
+            {ready && !error && (
+              <>
+                <span>
+                  Выполнено задач: {done} из {tasks.length}
+                </span>
+                <progress max={tasks.length || 1} value={done} />
+              </>
+            )}
+          </Link>
+          <Link to="/grades">
+            Средний балл<h2>{average(grades)} из 5 ↗</h2>
+          </Link>
+        </section>
+      </div>
+      <div className="shortcuts">
+        <Link to="/schedule">
+          Расписание ↗<span>Пары и сроки сдачи</span>
         </Link>
-        <Link to="/tasks">
-          <section>
-            <small>ПЛАНИРОВАНИЕ ↗</small>
-            <h2>Мои задачи</h2>
-            {error
-              ? "Не удалось обновить задачи"
-              : ready
-                ? "Выполнено задач: " +
-                  tasks.filter((t) => t.status === "done").length +
-                  " из " +
-                  tasks.length
-                : "Загрузка…"}
-          </section>
+        <Link to="/notes">
+          Конспекты ↗<span>Записи по предметам</span>
+        </Link>
+        <Link to="/focus">
+          Фокус ↗<span>Таймер для задач</span>
         </Link>
       </div>
-    </>
+    </div>
   );
 }
