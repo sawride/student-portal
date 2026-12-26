@@ -4,40 +4,29 @@ const fs = require("fs");
 
 const app = express();
 
-app.use(cors()); // разрешаем запросы из React-приложения (другой адрес)
-app.use(express.json()); // понимаем JSON, который прислал клиент
+app.use(cors());
+app.use(express.json());
 
-// Если клиент не прислал тело запроса, считаем его пустым объектом
 app.use((req, res, next) => {
   if (!req.body) req.body = {};
   next();
 });
 
-//  База данных - файл db.json
 const DB_FILE = process.env.CAMPUS_TEST_DB || __dirname + "/db.json";
 
-// Чтение БД
 function readDb() {
   const text = fs.readFileSync(DB_FILE, "utf-8");
   return JSON.parse(text);
 }
 
-// Запись в БД
 function writeDb(db) {
   fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2));
 }
 
-/** Чтение маршрутов
- *  app.get('/адрес', (req, res) => { ... })
- *  req — запрос от клиента (req.body, req.params, req.query)
- *  res — ответ клиенту   (res.json(...), res.status(...))
- */
 app.get("/", (req, res) => {
   res.send("Сервер работает");
 });
 
-//  Логин
-//  POST /login   тело запроса: { "login": "demo", "password": "demo123" }
 app.post("/login", (req, res) => {
   const login = req.body.login;
   const password = req.body.password;
@@ -57,15 +46,11 @@ app.post("/login", (req, res) => {
     return;
   }
 
-  // Пароль клиенту не отправляем
   res.json({
     user: { id: user.id, login: user.login, name: user.name },
   });
 });
 
-//  ЗАДАЧИ
-// GET /tasks               — все задачи
-// GET /tasks?status=todo   — только с нужным статусом
 app.get("/tasks", (req, res) => {
   const db = readDb();
   let tasks = db.tasks;
@@ -77,7 +62,6 @@ app.get("/tasks", (req, res) => {
   res.json(tasks);
 });
 
-// GET /tasks/1             — одна задача по id
 app.get("/tasks/:id", (req, res) => {
   const id = Number(req.params.id);
   const db = readDb();
@@ -91,7 +75,6 @@ app.get("/tasks/:id", (req, res) => {
   res.json(task);
 });
 
-// POST /tasks              — создать задачу (данные в теле запроса)
 app.post("/tasks", (req, res) => {
   if (
     typeof req.body.title !== "string" ||
@@ -106,7 +89,6 @@ app.post("/tasks", (req, res) => {
 
   const db = readDb();
 
-  // id новой задачи: на единицу больше, чем у последней
   const lastTask = db.tasks[db.tasks.length - 1];
   const newId = lastTask ? lastTask.id + 1 : 1;
 
@@ -128,7 +110,6 @@ app.post("/tasks", (req, res) => {
   res.status(201).json(task);
 });
 
-// PATCH /tasks/1           — изменить поля, например { "status": "done" }
 app.patch("/tasks/:id", (req, res) => {
   const id = Number(req.params.id);
   const db = readDb();
@@ -169,7 +150,6 @@ app.patch("/tasks/:id", (req, res) => {
   res.json(task);
 });
 
-// DELETE /tasks/1          — удалить задачу
 app.delete("/tasks/:id", (req, res) => {
   const id = Number(req.params.id);
   const db = readDb();

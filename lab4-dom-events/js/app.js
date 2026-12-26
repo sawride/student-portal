@@ -1,7 +1,3 @@
-// Лабораторная 4. Подключаем логику к страницам (DOM и события).
-// Один файл подключён к обеим страницам, поэтому везде, где нужны
-// элементы конкретной страницы, сначала проверяем, что они есть.
-
 function validateLogin(login, password) {
   if (login === "" || password === "") {
     return "Заполните оба поля";
@@ -12,7 +8,6 @@ function validateLogin(login, password) {
   return "Неверный логин или пароль";
 }
 
-// оценки: 1 курс - семестры 1 и 2, 2 курс - семестры 3 и 4
 const grades = [
   { subject: "Математический анализ", semester: 1, grade: 4 },
   { subject: "Информатика", semester: 1, grade: 5 },
@@ -39,12 +34,10 @@ function getAverageGrade(grades) {
   return sum / grades.length;
 }
 
-// ДЗ: средний балл за семестр
 function getAverageGradeBySemester(grades, semester) {
   return getAverageGrade(getGradesBySemester(grades, semester));
 }
 
-// ДЗ: предмет с самой высокой оценкой (если таких несколько, вернётся первый)
 function getBestSubject(grades) {
   if (grades.length === 0) {
     return null;
@@ -52,7 +45,6 @@ function getBestSubject(grades) {
   return grades.reduce((best, item) => (item.grade > best.grade ? item : best));
 }
 
-// итоговая оценка за год: курс N это семестры 2N-1 и 2N
 function getYearGrade(grades, year) {
   const yearGrades = grades.filter(
     (item) => item.semester === year * 2 - 1 || item.semester === year * 2
@@ -65,7 +57,6 @@ function getYearGrade(grades, year) {
   };
 }
 
-// ---------- форма входа (login.html) ----------
 const form = document.querySelector(".login-form");
 const message = document.querySelector("#login-message");
 
@@ -74,7 +65,7 @@ if (form && message) {
   const passwordInput = document.querySelector("#pwd");
 
   form.addEventListener("submit", (event) => {
-    event.preventDefault(); // иначе страница перезагрузится
+    event.preventDefault();
 
     const login = loginInput.value;
     const password = passwordInput.value;
@@ -85,15 +76,11 @@ if (form && message) {
     message.classList.toggle("message--success", isSuccess);
     message.classList.toggle("message--error", !isSuccess);
 
-    // ДЗ: красная рамка у пустых полей
     loginInput.classList.toggle("input--error", login === "");
     passwordInput.classList.toggle("input--error", password === "");
   });
 }
 
-// ---------- вкладки (profile.html) ----------
-// нужная панель берётся из data-target, так что любая новая вкладка
-// работает без изменений в JS
 const tabButtons = document.querySelectorAll(".tab-button");
 const tabPanels = document.querySelectorAll(".tab-panel");
 
@@ -107,7 +94,6 @@ tabButtons.forEach((btn) => {
   });
 });
 
-// ---------- список оценок ----------
 const gradesList = document.querySelector("#grades-list");
 
 if (gradesList) {

@@ -60,7 +60,6 @@ a {
   font-size: 0.9rem;
 }
 
-/* форма входа */
 .login-form {
   display: flex;
   flex-direction: column;
@@ -113,7 +112,6 @@ a {
   background-color: var(--color-primary-dark);
 }
 
-/* карточка профиля: на телефоне колонка */
 .profile-card {
   display: flex;
   flex-direction: column;
@@ -167,7 +165,6 @@ a {
   font-weight: 500;
 }
 
-/* от 600px: аватар слева, данные справа */
 @media (min-width: 600px) {
   .profile-card {
     flex-direction: row;
@@ -175,7 +172,6 @@ a {
   }
 }
 
-/* от 1200px: карточка не растягивается на весь монитор */
 @media (min-width: 1200px) {
   .profile-card {
     max-width: 900px;
@@ -191,7 +187,6 @@ a {
   }
 }
 
-/* сообщение под формой */
 .login-message {
   max-width: 400px;
   margin: calc(var(--spacing-unit) * 2) auto 0;
@@ -207,7 +202,6 @@ a {
   outline-color: #D64545;
 }
 
-/* вкладки */
 .tabs {
   display: flex;
   gap: var(--spacing-unit);
