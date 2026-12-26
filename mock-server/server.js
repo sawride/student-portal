@@ -139,12 +139,31 @@ app.patch("/tasks/:id", (req, res) => {
     return;
   }
 
-  if (!["todo", "in-progress", "done"].includes(req.body.status)) {
-    res.status(400).json({ message: "Недопустимый статус задачи" });
-    return;
+  const { title, description, priority, dueDate, status } = req.body;
+  const changes = {};
+  if (status !== undefined) changes.status = status;
+  if (title !== undefined)
+    changes.title = typeof title === "string" ? title.trim() : "";
+  if (description !== undefined) changes.description = description;
+  if (priority !== undefined) changes.priority = priority;
+  if (dueDate !== undefined) changes.dueDate = dueDate;
+  if (
+    !Object.keys(changes).length ||
+    (status !== undefined &&
+      !["todo", "in-progress", "done"].includes(status)) ||
+    (title !== undefined && (!changes.title || changes.title.length > 120)) ||
+    (description !== undefined &&
+      (typeof description !== "string" || description.length > 1000)) ||
+    (priority !== undefined && !["high", "medium", "low"].includes(priority)) ||
+    (dueDate != null &&
+      (typeof dueDate !== "string" ||
+        !/^\d{4}-\d{2}-\d{2}$/.test(dueDate) ||
+        !Number.isFinite(Date.parse(dueDate)) ||
+        new Date(dueDate).toISOString().slice(0, 10) !== dueDate))
+  ) {
+    return res.status(400).json({ message: "Проверьте поля задачи" });
   }
-  task.status = req.body.status;
-  task.id = id; // id менять нельзя
+  Object.assign(task, changes);
   writeDb(db);
 
   res.json(task);
